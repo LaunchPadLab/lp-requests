@@ -45,8 +45,8 @@
     "humps": "^2.0.0",
     "is-promise": "^4.0.0",
     "isomorphic-fetch": "^3.0.0",
-    "js-cookie": "^3.0.5",
-    "lodash": "^4.17.4",
+    "js-cookie": "^3.0.8",
+    "lodash": "^4.18.1",
     "url-join": "^4.0.0"
   }
 }
