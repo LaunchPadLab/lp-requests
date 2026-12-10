@@ -39,6 +39,7 @@ Documentation and usage info can be found in [docs.md](docs.md).
 
 ## Migration Guides
 
+- [v5.0.0](migration-guides/v5.0.0.md)
 - [v4.0.0](migration-guides/v4.0.0.md)
 
 ## Contribution
