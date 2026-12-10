@@ -6,6 +6,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Required for npm trusted publishing (OIDC)
     steps:
       - name: Check out latest code
         uses: actions/checkout@v7
@@ -15,9 +18,10 @@ jobs:
           node-version-file: '.nvmrc'
           registry-url: 'https://registry.npmjs.org'
           scope: '@launchpadlab'
+          package-manager-cache: false # Never use caching in release builds
       - name: Install dependencies
         run: HUSKY=0 yarn --frozen-lockfile
+      # Authenticates with npm trusted publishing; no token needed.
+      # Provenance is generated automatically.
       - name: Publish package on NPM
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

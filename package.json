@@ -14,8 +14,11 @@
     "test": "jest --coverage",
     "test:coverage": "jest --coverage"
   },
-  "repository": "launchpadlab/lp-requests",
-  "homepage": "https://github.com/launchpadlab/lp-requests",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LaunchPadLab/lp-requests.git"
+  },
+  "homepage": "https://github.com/LaunchPadLab/lp-requests",
   "author": {
     "name": "dpikt",
     "email": "david@launchpadlab.com"
