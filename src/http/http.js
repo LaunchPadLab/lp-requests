@@ -84,7 +84,9 @@ export function parseArguments (...args) {
   return { ...options, url: firstArg }
 }
 
-// Node's fetch rejects protocol-relative URLs ('//host/path'); browsers resolve them
+// Node's fetch rejects protocol-relative URLs ('//host/path'), so outside the
+// browser default them to https, as isomorphic-fetch did. Browsers resolve
+// them against the page.
 function resolveProtocolRelativeUrl (url) {
   const isBrowser = typeof window !== 'undefined'
   if (isBrowser || !isString(url) || !url.startsWith('//')) return url
