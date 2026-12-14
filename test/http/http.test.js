@@ -1,5 +1,5 @@
 import Base64 from 'Base64'
-import { successUrl, noContentUrl, failureUrl, MockResponse } from 'isomorphic-fetch'
+import { successUrl, noContentUrl, failureUrl, MockResponse } from '../support/mock-fetch'
 import { http } from '../../src'
 
 // These tests rely on the mock Fetch()
@@ -368,3 +368,10 @@ document.querySelector = (query) => {
   if (query.includes(CUSTOM_TAG_NAME)) return createTokenTag(CUSTOM_TAG_NAME, CUSTOM_CSRF_TOKEN)
   return null
 }
+
+test('http leaves protocol-relative URLs for the browser to resolve', async () => {
+  const fetch = globalThis.fetch
+  fetch.mockClear()
+  await http('//example.com/success', { method: 'GET' })
+  expect(fetch.mock.calls[0][0]).toEqual('//example.com/success')
+})
