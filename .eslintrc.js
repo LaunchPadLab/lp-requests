@@ -5,8 +5,7 @@ module.exports = {
     'es2020': true,
   },
   'parserOptions': {
-    // Allow eslint-plugin-import to parse ESM dependencies (e.g. js-cookie's
-    // .mjs build), which have no Babel config of their own.
+    // Lets eslint-plugin-import parse ESM deps with no Babel config (js-cookie's .mjs)
     'requireConfigFile': false,
   },
 }

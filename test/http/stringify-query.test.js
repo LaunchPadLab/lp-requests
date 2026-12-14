@@ -1,7 +1,6 @@
 import stringifyQuery from '../../src/http/middleware/stringify-query'
 
-// Expected values match the output of query-string@7's `stringify`,
-// which this function replaces.
+// Expected values are query-string@7's output
 test.each([
   [null, ''],
   [undefined, ''],

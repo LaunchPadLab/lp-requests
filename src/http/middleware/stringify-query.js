@@ -1,11 +1,7 @@
-// Serializes an object into a query string.
-// Mirrors the default behavior of query-string@7's `stringify`
-// (strict encoding, sorted keys, arrayFormat: 'none'):
-// - `undefined` values are omitted
-// - `null` values are rendered as a bare key (`foo`)
-// - arrays are rendered as repeated keys (`foo=1&foo=2`)
+// Matches query-string@7's default `stringify`: strict encoding, sorted keys,
+// `undefined` omitted, `null` as a bare key, arrays as repeated keys (a=1&a=2)
 
-// Like encodeURIComponent, but also encodes !'()* per RFC 3986
+// encodeURIComponent plus !'()*, per RFC 3986
 function strictEncode (value) {
   return encodeURIComponent(value).replace(
     /[!'()*]/g,
