@@ -1,4 +1,3 @@
-import fetch from 'isomorphic-fetch'
 import { attemptAsync, isError, camelizeKeys, getDataAtPath, noop, isString } from '../utils'
 import HttpError from '../http-error'
 import composeMiddleware from './compose-middleware'
@@ -85,6 +84,15 @@ export function parseArguments (...args) {
   return { ...options, url: firstArg }
 }
 
+// Node's fetch rejects protocol-relative URLs ('//host/path'), so outside the
+// browser default them to https, as isomorphic-fetch did. Browsers resolve
+// them against the page.
+function resolveProtocolRelativeUrl (url) {
+  const isBrowser = typeof window !== 'undefined'
+  if (isBrowser || !isString(url) || !url.startsWith('//')) return url
+  return 'https:' + url
+}
+
 // Get JSON from response
 async function getResponseBody(response, { parseJsonStrictly }) {
   // Don't parse empty body
@@ -140,7 +148,7 @@ async function http (...args) {
   // responseData is either the body of the response, or an error object.
   const responseData = await attemptAsync(async () => {
     // Make request
-    const response = __mock_response ?? await fetch(url, fetchOptions)
+    const response = __mock_response ?? await globalThis.fetch(resolveProtocolRelativeUrl(url), fetchOptions)
     // Parse the response
     const body = await getResponseBody(response, { parseJsonStrictly })
     const data = camelizeResponse ? camelizeKeys(body) : body

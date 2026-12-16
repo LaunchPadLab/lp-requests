@@ -1,5 +1,5 @@
 import { api } from '../src'
-import { successUrl } from 'isomorphic-fetch'
+import { successUrl } from './support/mock-fetch'
 
 // These tests rely on the mock Fetch() 
 // returning options as the response

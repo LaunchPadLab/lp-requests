@@ -8,7 +8,7 @@ const CSRF_METHODS = ['PATCH', 'POST', 'PUT', 'DELETE']
 // - The name of the meta tag containing the token 
 
 function getTokenFromDocument (csrf) {
-  if (!document) return
+  if (typeof document === 'undefined') return
   const selector = isString(csrf) ? csrf : DEFAULT_CSRF_SELECTOR
   const meta = document.querySelector(`meta[name="${ selector }"]`)
   if (meta && (meta instanceof window.HTMLMetaElement)) return meta.content
