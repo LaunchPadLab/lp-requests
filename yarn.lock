@@ -6413,10 +6413,10 @@ uri-js@^4.2.2:
   dependencies:
     punycode "^2.1.0"
 
-url-join@^4.0.0:
-  version "4.0.1"
-  resolved "https://registry.yarnpkg.com/url-join/-/url-join-4.0.1.tgz#b642e21a2646808ffa178c4c5fda39844e12cde7"
-  integrity sha512-jk1+QP6ZJqyOiuEI9AEWQfju/nB2Pw466kbA0LEZljHwKeMgd9WrAEgEGxjPDD2+TNbbb37rTyhEfrCXfuKXnA==
+url-join@^6.0.0:
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/url-join/-/url-join-6.0.1.tgz#a47fbfe5ba5a6a4b4175e2bb4b4df6637e6b905b"
+  integrity sha512-GnxPqmfpKlhsqkfIbSeVbQEHWMHAQdK04XAhPx+xIC8ysjS60n2TCfHl3ZV0McoeoMFEtxV0QSjFK/3GKWat4Q==
 
 url-parse@^1.5.3:
   version "1.5.10"
