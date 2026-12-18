@@ -33,8 +33,8 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@babel/cli": "^7.5.5",
-    "@babel/core": "^7.5.5",
+    "@babel/cli": "^8.0.0",
+    "@babel/core": "^8.0.0",
     "@babel/polyfill": "^7.4.4",
     "@launchpadlab/babel-preset": "^2.1.0",
     "@launchpadlab/eslint-config": "^3.0.1",
